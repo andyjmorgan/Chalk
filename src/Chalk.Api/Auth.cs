@@ -14,7 +14,7 @@ public sealed class OAuthOptions
 {
     public const string Section = "OAuth";
     public bool Enabled { get; init; }
-    /// <summary>Public issuer, e.g. https://auth.donkeywork.dev/realms/Agents. Tokens must carry this iss.</summary>
+    /// <summary>Public issuer, e.g. https://auth.andrewmorgan.ai/realms/platform. Tokens must carry this iss.</summary>
     public string Authority { get; init; } = "";
     /// <summary>Optional in-cluster URL for metadata/JWKS/token calls when the public one is not reachable from the pod.</summary>
     public string? InternalAuthority { get; init; }

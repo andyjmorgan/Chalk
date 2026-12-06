@@ -47,7 +47,7 @@ builder.Services.AddMcpServer(o =>
             Icons = (from theme in new[] { "light", "dark" }
                      from size in new[] { 16, 32, 64, 128, 256, 512 }
                      select new Icon {
-                         Source = $"https://s3.donkeywork.dev/mcp-icons/chalk-{theme}-v1-{size}.png",
+                         Source = $"https://icons.andrewmorgan.ai/mcp-icons/chalk-{theme}-v1-{size}.png",
                          MimeType = "image/png", Sizes = [$"{size}x{size}"], Theme = theme
                      }).ToList()
         };
