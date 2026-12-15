@@ -18,7 +18,7 @@ Chalk is not memory. It is the ledger an agent keeps between runs: what it saw, 
   `x.com/a` are one record. Setting one on an existing board re-keys its records.
 - **Dedup** is `get(keys[])`: absent keys are simply missing from the result.
 - **changes_since** replays created / changed / expired / deleted events from a timestamp.
-- **Search** is hybrid: Postgres full-text plus pgvector cosine similarity (Ollama embeddings), fused with
+- **Search** is hybrid: Postgres full-text plus pgvector cosine similarity (OpenAI-compatible embeddings, e.g. Ollama or a gateway), fused with
   reciprocal rank fusion. Results carry the fused `score` (0–1) and, where available, the raw `similarity` and
   text `rank`; `minScore` floors the vector side (default 0.6).
 - **Expiry sweep** tombstones expired records on a timer and emits `expired` events.
@@ -63,7 +63,7 @@ curl -s -H 'X-Api-Key: chk_localdev' localhost:18080/api/v1/me
 ```
 
 Configuration (env): `ConnectionStrings__Chalk`, `Chalk__BootstrapApiKey` (seeds the first admin key when none exist),
-`Chalk__BootstrapUser` (the owner's Keycloak subject), `Chalk__PublicUrl`, `Embeddings__OllamaUrl`, `Sweep__IntervalSeconds` (default 300).
+`Chalk__BootstrapUser` (the owner's Keycloak subject), `Chalk__PublicUrl`, `Embeddings__BaseUrl` (OpenAI-compatible base, `/v1/embeddings` is appended; falls back to the older `Embeddings__OllamaUrl`), `Embeddings__ApiKey` (optional bearer token), `Sweep__IntervalSeconds` (default 300).
 
 ## Auth
 
